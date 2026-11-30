@@ -717,7 +717,7 @@ async function finishSet(title,expired){
     const results=[];for(const q of QUESTIONS)results.push({q:q,...await gradeOne(q)});
     session.scores=Object.fromEntries(results.map(item=>[item.q,{score:item.score,correct:item.correct,total:item.total,checks:item.checks}]));
     session.phase="results";session.finishedAt=Date.now();saveSession();ticking=false;if(timerId!==null){clearInterval(timerId);timerId=null;}
-    const score=Math.round(results.reduce((sum,item)=>sum+item.score,0)/results.length);
+    const score=Math.round(results.reduce((sum,item)=>sum+item.score,0)/results.length*10);/* 1000점 만점 환산 */
     const history=localGet(HISTORY_KEY,[]);history.push({id:session.id,student:session.student,grade:session.grade,set:session.set,mode:session.mode,score:score,finishedAt:session.finishedAt,results:results.map(item=>({q:item.q,score:item.score}))});localSet(HISTORY_KEY,history.slice(-300));
     showSetResults(title,results,score);
     if(results.every(item=>item.score===100))celebratePerfectScore();
@@ -726,10 +726,10 @@ async function finishSet(title,expired){
 }
 function showFinalResults(title){
   const results=currentList().map(q=>({q:q,...(session.scores[q]||{score:0,correct:0,total:1,checks:[]})}));
-  const score=Math.round(results.reduce((sum,item)=>sum+item.score,0)/Math.max(1,results.length));showSetResults(title,results,score);
+  const score=Math.round(results.reduce((sum,item)=>sum+item.score,0)/Math.max(1,results.length)*10);showSetResults(title,results,score);
 }
 function showSetResults(title,results,score){
-  $("resultTitle").textContent=title;$("resultSummary").className="result-summary";$("resultSummary").textContent=session.student+" · COS "+session.grade+"급 샘플 "+session.set+" · 평균 "+score+"점";fillResultRows(results);$("resultActions").replaceChildren();
+  $("resultTitle").textContent=title;$("resultSummary").className="result-summary";$("resultSummary").textContent=session.student+" · COS "+session.grade+"급 샘플 "+session.set+" · 총점 "+score+" / 1000점";fillResultRows(results);$("resultActions").replaceChildren();
   const wrong=results.filter(item=>item.score<100).map(item=>item.q);
   if(wrong.length){const retry=document.createElement("button");retry.className="primary";retry.textContent="오답 "+wrong.length+"문제 다시 풀기";retry.addEventListener("click",()=>beginRetry(wrong));$("resultActions").append(retry);}
   const home=document.createElement("button");home.className="dark";home.textContent="처음 화면";home.addEventListener("click",()=>{$("resultOverlay").hidden=true;leaveWorkspace();});$("resultActions").append(home);$("resultOverlay").hidden=false;

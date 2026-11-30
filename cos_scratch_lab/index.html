@@ -433,7 +433,7 @@ function showDetail(r){
   });
 }
 function showReport(results, all, extraNote){
-  const total = results.reduce((a, r)=> a + r.score, 0), max = results.length * 100;
+  const total = Math.round(results.reduce((a, r)=> a + r.score, 0) / Math.max(1, results.length) * 10), max = 1000;  /* 1000점 만점 환산 */
   $("rpTitle").textContent = all ? `${state.grade} ${G().sets[state.set]} · 전체 채점` : `${results[0].q}번 문제 채점`;
   $("rpHero").innerHTML = all ? `${total}<small> / ${max}점</small>` : `${results[0].score}<small>점 (맞은 항목 ${results[0].correct}/${results[0].total})</small>`;
   $("rpNote").textContent = (extraNote ? extraNote + " " : "") + "자체 연습 채점입니다. 시작 파일에서 고쳐야 하는 블록의 종류·순서·입력값을 정답과 비교하며, 블록 위치는 무시해요. 동작이 같은 다른 풀이나 공식 시험의 부분 점수는 반영하지 않아요.";

@@ -467,7 +467,8 @@ async function gradeQ(q){
   const [sb, ab] = await Promise.all([getEnt("start", q), getEnt("answer", q)]);
   return Object.assign({q}, CosGrader.grade(CosGrader.readProject(sb), CosGrader.readProject(ab), CosGrader.readProject(saved)));
 }
-const avg = o => { const v = Object.values(o); return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : 0; };
+/* 총점: 1000점 만점 (문제마다 100점 기준 부분점수를 문제 수로 나눠 1000점으로 환산) */
+const avg = o => { const v = Object.values(o); return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length * 10) : 0; };
 
 async function submitExam(note){
   clearInterval(timerId); timerId = null;
@@ -527,7 +528,7 @@ function showResult(){
   const wrong = Object.keys(sess.final).filter(q => sess.final[q] < 100);
   $("rTitle").textContent = `${sess.name}${sess.sid ? `(${sess.sid})` : ""} · ${sess.grade} ${G().sets[sess.set]}`;
   $("rSub").textContent = sess.note || (new Date(sess.submittedAt).toLocaleString("ko-KR") + " 제출 · 연습용 채점(공식 점수 아님)");
-  $("rScore").textContent = avg(sess.final);
+  $("rScore").innerHTML = avg(sess.final) + "<small style=\"font-size:.4em\"> / 1000점</small>";
   const f = avg(sess.first), a = avg(sess.final);
   $("rNote").innerHTML = `첫 제출 <b>${f}점</b>` + (a !== f ? ` → 다시 풀어서 <b>${a}점</b>` : "") + `<br>${Object.keys(sess.final).length - wrong.length}문제 정답 · ${wrong.length}문제 남음`;
   const grid = $("rGrid"); grid.replaceChildren();
