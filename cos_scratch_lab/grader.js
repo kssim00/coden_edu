@@ -42,6 +42,7 @@
 
   function num(v){
     if(typeof v === 'number') return String(v);
+    if(typeof v === 'string') v = v.replace(/[\u0000-\u001f\u007f\u200b-\u200d\ufeff]/g, '');   // 문제 파일에 숨어 있는 눈에 안 보이는 글자는 무시
     if(typeof v === 'string' && v.trim() !== '' && isFinite(Number(v))) return String(Number(v));
     return v;
   }
@@ -203,6 +204,11 @@
   function expr2(b){
     if(!isBlockArr(b)) return String(num(b));
     if(b[0] === 'procDef') return 'procDef[' + b[1] + ']';
+    if(b[0] === '+' || b[0] === '*'){             // 더하기·곱하기는 순서·묶는 방법이 달라도 같은 식으로 봐요 (a×(b×c) = (a×b)×c = c×b×a)
+      var ops = [], op = b[0];
+      (function flat(x){ if(isBlockArr(x) && x[0] === op){ flat(x[1]); flat(x[2]); } else ops.push(isBlockArr(x) ? '(' + expr2(x) + ')' : String(num(x))); })(b);
+      return op + '[' + ops.sort().join(',') + ']';
+    }
     var slots = subSlots(b), parts = [];
     for(var i = 1; i < b.length; i++){
       if(slots.indexOf(i) >= 0) continue;
@@ -236,7 +242,8 @@
           (function walk(list, path){
             list.forEach(function(b, i){
               var key = objName + ' / ' + ev + ' / ' + ti + path + '/' + i;
-              out[key] = {object: objName, type: isBlockArr(b) ? b[0] : 'value', value: expr2(b)};
+              out[key] = {object: objName, type: isBlockArr(b) ? b[0] : 'value', value: expr2(b), inC: path.indexOf(':') >= 0,
+                          v: isBlockArr(b) && (b[0] === 'setVar:to:' || b[0] === 'changeVar:by:') ? {name: b[1], arg: isBlockArr(b[2]) ? '(' + expr2(b[2]) + ')' : String(num(b[2]))} : null};
               if(!isBlockArr(b)) return;
               subSlots(b).forEach(function(si, j){ if(Array.isArray(b[si])) walk(b[si], path + '/' + i + ':' + j); });
             });
@@ -259,8 +266,16 @@
     var a = N(answer), b = N(starter), s = N(student);
     var targets = Object.keys(a).filter(function(k){ return !b[k] || a[k].value !== b[k].value; });
     var deleted = Object.keys(b).filter(function(k){ return !a[k]; });
+    /* '결과를 0으로 정하기' 다음에 한 번만 '~만큼 바꾸기' 하는 정답이면, 학생이 '~로 정하기'를 써도 결과가 같으니 정답 처리 (반대도 마찬가지) */
+    function sameVarSet(x, y){
+      if(!sb2 || !x || !y || !x.v || !y.v || x.type === y.type || x.inC || y.inC) return false;
+      if(x.v.name !== y.v.name || x.v.arg !== y.v.arg) return false;
+      var n = x.v.name, zero = false, changes = 0;
+      Object.keys(a).forEach(function(k){ var e = a[k]; if(!e.v || e.v.name !== n) return; if(e.type === 'setVar:to:' && e.v.arg === '0') zero = true; if(e.type === 'changeVar:by:') changes++; });
+      return zero && changes <= 1;
+    }
     var checks = targets.map(function(k){
-      return {label: a[k].object + ' · ' + (L[a[k].type] || '블록 수정'), ok: !!s[k] && s[k].value === a[k].value};
+      return {label: a[k].object + ' · ' + (L[a[k].type] || '블록 수정'), ok: !!s[k] && (s[k].value === a[k].value || sameVarSet(a[k], s[k]))};
     });
     deleted.forEach(function(k){ checks.push({label: b[k].object + ' · 불필요한 블록 제거', ok: !s[k]}); });
     // 스프라이트·변수·리스트 구성이 시작 파일과 정답 파일에서 다르면 항목으로 확인
