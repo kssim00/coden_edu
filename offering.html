@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>주말씀교회 모바일 헌금</title>
+<meta name="claude:search" content="주말씀교회 모바일 헌금 안내 페이지. 농협 헌금 계좌번호를 버튼 하나로 복사해 은행 앱에서 이체하고, 토스 앱 송금 화면으로 바로 가는 버튼도 있다. 입금자명을 이름과 헌금 종류로 적는 법을 예시로 보여 준다. 하늘과 언덕, 작은 예배당이 있는 말랑한 3D 클레이 느낌에 또렷한 고딕 글씨를 쓴 휴대폰 화면. 온라인 헌금, QR 헌금 안내.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<style>
+/* 배치: 휴대폰 한 열(최대 440px). 하늘 장면(구름·언덕·예배당) 아래로 둥근 시트가 올라오고, 그 안에 말랑한 클레이 카드가 쌓인다. 밝은 한 가지 테마. */
+:root{color-scheme:light;--sky1:#86c4ff;--sky2:#d5ecff;--bg:#f2f8ff;--surface:#ffffff;--ink:#22395c;--muted:#465a78;--edge:#d3e4f8;--blue:#2f73d6;--blue-deep:#2259ad;--sun:#ffc53d;--sun-deep:#df9a16;--coral:#f4705f;
+--display:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;--body:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#dcebfb;color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.65;letter-spacing:-.01em;word-break:keep-all;-webkit-text-size-adjust:100%}
+h1,h2{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue-deep);outline-offset:3px}
+.phone{max-width:440px;margin:0 auto;background:var(--bg);overflow:hidden}
+.pad{padding:0 16px}
+.card{background:var(--surface);border-radius:26px;padding:22px 20px;box-shadow:0 14px 28px rgba(60,110,180,.16),inset 0 -7px 0 rgba(150,185,230,.22),inset 0 2px 0 #fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="phone">
+
+<style>
+.sky{background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 78%,#e6f4ff 100%);padding-top:30px}
+.sky .label{margin:0;font-family:var(--display);font-weight:700;font-size:15px;color:var(--blue-deep);background:rgba(255,255,255,.7);display:inline-block;padding:3px 12px;border-radius:999px}
+.sky h1{font-size:38px;font-weight:800;letter-spacing:-.02em;line-height:1.2;margin-top:8px;color:#fff;text-shadow:0 3px 0 rgba(34,89,173,.35),0 8px 16px rgba(34,89,173,.25)}
+.scene{display:block;width:100%;height:auto;margin-top:-6px}
+.cloud{animation:drift 9s ease-in-out infinite alternate}
+.cloud.b{animation-duration:12s;animation-direction:alternate-reverse}
+@keyframes drift{from{transform:translateX(-6px)}to{transform:translateX(8px)}}
+</style>
+<header class="sky">
+  <div class="pad">
+    <p class="label">모바일 헌금 안내</p>
+    <h1>주말씀교회</h1>
+  </div>
+  <svg class="scene" viewBox="0 0 440 230" role="img" aria-label="언덕 위의 작은 예배당 그림">
+    <defs>
+      <radialGradient id="gSun" cx="38%" cy="34%" r="70%"><stop offset="0" stop-color="#fff8cf"/><stop offset="1" stop-color="#ffc83d"/></radialGradient>
+      <linearGradient id="gCloud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dcecff"/></linearGradient>
+      <linearGradient id="gHillA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b4ecaa"/><stop offset="1" stop-color="#7fd28d"/></linearGradient>
+      <linearGradient id="gHillB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#98e092"/><stop offset="1" stop-color="#58bd78"/></linearGradient>
+      <linearGradient id="gWall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fffdf7"/><stop offset="1" stop-color="#eedfc8"/></linearGradient>
+      <linearGradient id="gRoof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a86"/><stop offset="1" stop-color="#ec6252"/></linearGradient>
+      <linearGradient id="gGlass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9dcff"/><stop offset="1" stop-color="#58a6f0"/></linearGradient>
+      <linearGradient id="gDoor" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c58a59"/><stop offset="1" stop-color="#99623b"/></linearGradient>
+      <radialGradient id="gTree" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#c6f5ad"/><stop offset="1" stop-color="#4fb568"/></radialGradient>
+      <radialGradient id="gBloom" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ffe1e9"/><stop offset="1" stop-color="#f28cab"/></radialGradient>
+      <filter id="soft" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#2a5c96" flood-opacity=".2"/></filter>
+    </defs>
+
+    <circle cx="372" cy="46" r="46" fill="#fff3b8" opacity=".35"/>
+    <circle cx="372" cy="46" r="29" fill="url(#gSun)"/>
+
+    <g class="cloud" filter="url(#soft)" fill="url(#gCloud)">
+      <circle cx="52" cy="70" r="20"/><circle cx="80" cy="58" r="27"/><circle cx="110" cy="70" r="19"/><rect x="36" y="66" width="92" height="24" rx="12"/>
+    </g>
+    <g class="cloud b" filter="url(#soft)" fill="url(#gCloud)">
+      <circle cx="298" cy="104" r="13"/><circle cx="316" cy="96" r="18"/><circle cx="336" cy="104" r="12"/><rect x="288" y="101" width="60" height="16" rx="8"/>
+    </g>
+
+    <ellipse cx="340" cy="262" rx="270" ry="92" fill="url(#gHillA)"/>
+    <ellipse cx="110" cy="286" rx="310" ry="112" fill="url(#gHillB)"/>
+
+    <rect x="92" y="160" width="8" height="24" rx="4" fill="#a8734a"/>
+    <circle cx="96" cy="146" r="22" fill="url(#gBloom)" filter="url(#soft)"/>
+    <rect x="322" y="162" width="8" height="24" rx="4" fill="#a8734a"/>
+    <circle cx="326" cy="146" r="25" fill="url(#gTree)" filter="url(#soft)"/>
+    <rect x="354" y="176" width="6" height="16" rx="3" fill="#a8734a"/>
+    <circle cx="357" cy="166" r="15" fill="url(#gTree)" filter="url(#soft)"/>
+
+    <ellipse cx="216" cy="190" rx="82" ry="10" fill="#2f7a52" opacity=".25"/>
+    <g filter="url(#soft)">
+      <rect x="150" y="92" width="46" height="96" rx="8" fill="url(#gWall)"/>
+      <path d="M146 96 L173 62 L200 96 Z" fill="url(#gRoof)" stroke="#ef6b5a" stroke-width="8" stroke-linejoin="round"/>
+      <rect x="170.5" y="30" width="5" height="30" rx="2.5" fill="#ffc83d"/>
+      <rect x="162" y="39" width="22" height="5" rx="2.5" fill="#ffc83d"/>
+      <path d="M165 142 v-16 a8 8 0 0 1 16 0 v16 z" fill="url(#gGlass)" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+
+      <rect x="188" y="128" width="96" height="60" rx="9" fill="url(#gWall)"/>
+      <path d="M180 132 L236 94 L292 132 Z" fill="url(#gRoof)" stroke="#ef6b5a" stroke-width="10" stroke-linejoin="round"/>
+      <circle cx="236" cy="121" r="8" fill="url(#gGlass)" stroke="#fff" stroke-width="3"/>
+      <path d="M224 188 v-27 a12 12 0 0 1 24 0 v27 z" fill="url(#gDoor)"/>
+      <circle cx="243" cy="172" r="2" fill="#ffd978"/>
+      <rect x="200" y="148" width="12" height="22" rx="6" fill="url(#gGlass)" stroke="#fff" stroke-width="2.5"/>
+      <rect x="260" y="148" width="12" height="22" rx="6" fill="url(#gGlass)" stroke="#fff" stroke-width="2.5"/>
+    </g>
+    <ellipse cx="140" cy="190" rx="16" ry="9" fill="url(#gTree)"/>
+    <ellipse cx="296" cy="191" rx="13" ry="8" fill="url(#gTree)"/>
+  </svg>
+</header>
+
+<main class="sheet pad">
+
+<style>
+.sheet{background:var(--bg);border-radius:32px 32px 0 0;margin-top:-34px;position:relative;padding-top:22px;padding-bottom:8px}
+.sheet .lead{margin:0 4px 16px;text-align:center;color:var(--muted);font-size:16px}
+.acct .bank{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--muted);font-family:var(--body)}
+.acct .bank b{font-family:var(--display);font-weight:700;font-size:16px;color:#fff;background:var(--blue);padding:2px 13px;border-radius:999px;box-shadow:0 3px 0 var(--blue-deep)}
+.acct .num{font-family:var(--display);font-weight:800;font-size:28px;letter-spacing:0;font-variant-numeric:tabular-nums;margin:10px 0 18px;white-space:nowrap}
+@media (max-width:360px){.acct .num{font-size:25px}}
+.btn{display:block;width:100%;border:0;border-radius:18px;padding:15px 16px;font-family:var(--display);font-weight:700;font-size:19px;cursor:pointer;color:var(--ink);background:linear-gradient(180deg,#ffd966,var(--sun));box-shadow:0 6px 0 var(--sun-deep),0 14px 18px rgba(223,154,22,.28),inset 0 2px 0 rgba(255,255,255,.6);transition:transform .08s,box-shadow .08s;margin-bottom:6px}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--sun-deep),0 6px 10px rgba(223,154,22,.25),inset 0 2px 0 rgba(255,255,255,.6)}
+.btn.blue{color:#fff;background:linear-gradient(180deg,#4b8fe6,var(--blue));box-shadow:0 6px 0 var(--blue-deep),0 14px 18px rgba(47,115,214,.28),inset 0 2px 0 rgba(255,255,255,.35)}
+a.btn{text-align:center;text-decoration:none;margin-top:16px}
+.toss-note{margin:12px 0 0;font-size:14px;color:var(--muted);text-align:center}
+.btn.blue:active{box-shadow:0 2px 0 var(--blue-deep),0 6px 10px rgba(47,115,214,.25),inset 0 2px 0 rgba(255,255,255,.35)}
+</style>
+<p class="lead">계좌번호를 복사해 평소 쓰시는 은행 앱으로 보내 주세요.</p>
+<section class="card acct" aria-labelledby="acct-h">
+  <h2 id="acct-h" class="bank"><b>농협</b><span>예금주 주말씀교회</span></h2>
+  <div class="num" id="acct-num">351-0366-0643-13</div>
+  <button class="btn" type="button" id="copy-acct">계좌번호 복사</button>
+  <a class="btn blue toss" id="toss" href="supertoss://send?bank=NH%EB%86%8D%ED%98%91&amp;accountNo=3510366064313&amp;origin=qr">토스로 바로 보내기</a>
+  <p class="toss-note">토스 앱이 있으면 계좌번호가 채워진 송금 화면이 열립니다.</p>
+</section>
+
+<style>
+.block{margin-top:18px}
+.block h2{font-size:21px;letter-spacing:-.02em;margin-bottom:6px}
+.hint{margin:0 0 14px;font-size:16px;color:var(--ink)}
+.memo{background:#fff7dc;border:2px dashed #f0cc6a;border-radius:16px;padding:12px 16px;margin:0 0 16px;display:grid;gap:2px}
+.memo small{font-size:13px;color:#7a5a12}
+.memo strong{font-family:var(--display);font-weight:800;font-size:24px;letter-spacing:-.01em}
+.memo strong i{font-style:normal;color:var(--blue)}
+.kinds-label{font-size:14px;color:var(--muted);margin:0 0 8px}
+.kinds{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:7px 6px}
+.kinds li{background:#eaf2fd;color:var(--ink);border-radius:8px;padding:3px 10px;font-size:15px;font-weight:500}
+.kinds li.etc{background:#fff0ec}
+</style>
+<section class="card block" aria-labelledby="memo-h">
+  <h2 id="memo-h">입금자명은 이렇게 적어 주세요</h2>
+  <p class="hint">이름 뒤에 헌금 종류를 붙여 주시면 재정부가 정확히 기록할 수 있습니다.</p>
+  <div class="memo">
+    <small>적는 예</small>
+    <strong>홍길동<i>십일조</i></strong>
+  </div>
+  <p class="kinds-label">헌금 종류</p>
+  <ul class="kinds">
+    <li>주일</li><li>십일조</li><li>감사</li><li>선교</li><li>건축</li>
+    <li>부활절</li><li>맥추감사</li><li>추수감사</li><li>성탄</li><li>장학</li>
+    <li class="etc">그 밖에는 생일, 입학처럼 그대로</li>
+  </ul>
+</section>
+
+<style>
+.steps{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:14px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;counter-increment:s}
+.steps li::before{content:counter(s);width:34px;height:34px;border-radius:50%;background:linear-gradient(180deg,#ff9a86,var(--coral));color:#fff;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:17px;box-shadow:0 4px 0 #cf4f40,inset 0 2px 0 rgba(255,255,255,.4)}
+.steps b{font-family:var(--display);font-weight:700;color:var(--blue-deep)}
+.notes{margin:18px 0 0;padding:0 6px 40px;font-size:15px;color:var(--muted)}
+.notes p{margin:0 0 6px}
+.notes b{color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:11px 20px;border-radius:999px;font-family:var(--display);font-weight:700;font-size:16px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;width:max-content;max-width:calc(100% - 32px);border-radius:22px;text-align:center;box-shadow:0 8px 18px rgba(34,57,92,.3)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<section class="card block" aria-labelledby="how-h">
+  <h2 id="how-h">헌금하는 순서</h2>
+  <ol class="steps">
+    <li><span><b>계좌번호 복사</b>를 누릅니다.</span></li>
+    <li><span>은행 앱을 열어 이체 화면의 계좌번호 칸에 <b>붙여넣기</b> 하고, 은행은 <b>농협</b>을 고릅니다.</span></li>
+    <li><span><b>받는 분 통장 표시</b>(입금자명) 칸에 <b>이름과 헌금 종류</b>를 적고 보냅니다.</span></li>
+  </ol>
+</section>
+
+<div class="notes">
+  <p>예금주가 <b>주말씀교회</b>로 나오는지 확인하고 보내 주세요.</p>
+</div>
+
+<section class="card block" id="toss-test" style="border:2px dashed #f0a39a">
+  <h2 style="font-size:18px;margin-bottom:6px">시험용 (확인 후 삭제)</h2>
+  <p class="hint" style="font-size:15px">토스가 깔린 휴대폰에서 하나씩 눌러 보고, 받는 계좌가 주말씀교회로 맞게 나오는 번호를 알려 주세요.</p>
+  <a class="btn blue" style="margin-top:0" href="supertoss://send?bank=NH%EB%86%8D%ED%98%91&amp;accountNo=3510366064313&amp;origin=qr">1번: NH농협</a>
+  <a class="btn blue" href="supertoss://send?bank=%EB%86%8D%ED%98%91&amp;accountNo=3510366064313&amp;origin=qr">2번: 농협</a>
+  <a class="btn blue" href="supertoss://send?bank=%EC%A7%80%EC%97%AD%EB%86%8D%ED%98%91&amp;accountNo=3510366064313&amp;origin=qr">3번: 지역농협</a>
+</section>
+<div style="height:40px"></div>
+
+</main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var ACCT='3510366064313',toast=document.getElementById('toast'),timer;
+  function say(msg){toast.textContent=msg;toast.classList.add('on');clearTimeout(timer);
+    timer=setTimeout(function(){toast.classList.remove('on');},2800);}
+  function fallback(text){
+    var t=document.createElement('textarea');t.value=text;t.setAttribute('readonly','');
+    t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();
+    var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+    document.body.removeChild(t);return ok;
+  }
+  var DONE='계좌번호를 복사했습니다. 은행 앱에 붙여넣어 주세요';
+  document.getElementById('copy-acct').addEventListener('click',function(){
+    var fail=function(){say(fallback(ACCT)?DONE:'복사가 안 되면 번호를 길게 눌러 복사해 주세요');};
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(ACCT).then(function(){say(DONE);},fail);
+    }else{fail();}
+  });
+  document.getElementById('toss').addEventListener('click',function(){
+    setTimeout(function(){if(!document.hidden)say('토스 앱이 열리지 않으면 계좌번호 복사를 이용해 주세요');},1800);
+  });
+})();
+</script>
+</body>
+</html>
